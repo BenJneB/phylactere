@@ -21,16 +21,7 @@ uv sync --extra cpu            # PaddlePaddle CPU pour le dev (l'extra gpu est p
 uv run pytest                  # -m "not smoke and not ocr" : sans le vrai serveur ni le vrai PaddleOCR
 uv run playwright install chromium && uv run pytest -m e2e   # extension dans Chromium (exclus par défaut)
 uv run python -m phylactere --check-ocr   # charge PaddleOCR et lit tests/data/korean_sample.png
-# Critère du jalon 3 (serveur lancé) : traduit un épisode de samples/ et vérifie chaque bulle
-PHYLACTERE_CONFIG=config.dev.toml uv run python ../scripts/translate_samples.py ../samples/729047-66 --limit 20
-# Banc d'essai (jalon 4, serveur arrêté) : rapport HTML dans samples/bench/
-uv run python ../scripts/bench.py ../samples/729047-66 --models qwen3.5:4b --variants base,sans-contexte --limit 6
-# Mesure du second passage (jalon 20) : « suivantes » relance « base » d'abord si besoin
-uv run python ../scripts/bench.py ../samples/729047-66 --models qwen3.5:4b --variants base,suivantes --limit 6
-# Export PDF d'un épisode lu (cache + images retéléchargées) : ~/.local/share/phylactere/exports/
-uv run python ../scripts/export.py 729047 66 --open
-# Rapport HTML des bulles signalées (Alt+clic) et corrigées (Ctrl+clic) : ~/.local/share/phylactere/reports/index.html
-uv run python ../scripts/reports.py --open
+# Traduction d'un épisode, banc d'essai, export PDF, rapports : skill `mesures`
 uv run ruff check . && uv run ruff format .
 
 # Vérifier la syntaxe des scripts PowerShell (PowerShell 7 installé via snap)
@@ -67,24 +58,4 @@ L'extension (`extension`) est en JavaScript vanilla, sans build ni dépendance n
 
 ## Avancement
 
-- [x] Jalon 1 : squelette serveur
-- [x] Jalon 2 : OCR
-- [x] Jalon 3 : traduction
-- [x] Jalon 4 : choix du modèle
-- [x] Jalon 5 : extension
-- [x] Jalon 6 : finition
-- [x] Jalon 7 : tests de bout en bout de l'extension (Playwright)
-- [x] Jalon 8 : mode de traduction au défilement
-- [x] Jalon 9 : couleur des bulles prise sur l'image
-- [x] Jalon 10 : glossaire assisté (page d'édition, propositions par le modèle)
-- [x] Jalon 11 : confort (signaler une bulle, préchargement de l'épisode suivant, délai dépassé côté extension)
-- [x] Jalon 12 : cache borné et statistiques
-- [x] Jalon 13 : retraduire une bulle ou une image
-- [x] Jalon 14 : corriger une bulle à la main
-- [x] Jalon 15 : résumé « Précédemment… »
-- [x] Jalon 16 : export d'un épisode traduit en PDF
-- [x] Jalon 17 : cache (URL et nombre d'images, règle de choix unique, corrections à la lecture) et bouton d'export PDF
-- [x] Jalon 18 : découpage des gros fichiers (content.js, cache.py, pipeline.py), sans changement de comportement
-- [x] Jalon 19 : alerte quand la page de Naver n'est plus reconnue
-- [x] Jalon 20 : mesure du second passage (et gemma4:e4b au banc)
 - [ ] ~~Jalon 21 : second passage avec les bulles suivantes~~ (abandonné : aucun gain mesuré au jalon 20)
